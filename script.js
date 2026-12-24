@@ -538,8 +538,8 @@
             for (i = 0; i < 32; i++) P.push(make(0));
             for (i = 0; i < 6; i++) P.push(make(2));
           }
-          if (reduce || W < 700) setCalm(true);
-          else loop();
+          if (reduce) setCalm(true);
+          else if (W >= 700) loop();
           var q = false;
           w.addEventListener(
             "scroll",
