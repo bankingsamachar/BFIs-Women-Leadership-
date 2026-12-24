@@ -44,6 +44,8 @@
         ];
 
         function build(sec, n) {
+          if (sec.built) return;
+          sec.built = true;
           var svg = sec.querySelector("svg"),
             kids = [].slice.call(svg.childNodes),
             i,
@@ -206,7 +208,14 @@
               r = pages[i].getBoundingClientRect();
               v = Math.min(r.bottom, h) - Math.max(r.top, 0);
               pages[i].classList.toggle("on", v > 0);
-              if (v > Math.min(h, r.height) * 0.25) play(pages[i]);
+              if (v > Math.min(h, r.height) * 0.25) {
+                if (!pages[i].built) {
+                  try {
+                    build(pages[i], i + 1);
+                  } catch (e) {}
+                }
+                play(pages[i]);
+              }
               if (v > best) {
                 best = v;
                 cur = i;
@@ -223,7 +232,7 @@
         function fit() {
           var W = w.innerWidth,
             H = w.innerHeight,
-            headerHeight = d.querySelector(".topbar").offsetHeight;
+            headerHeight = 0;
           pages.forEach(function (p) {
             if (!show) {
               p.style.width = p.style.marginLeft = p.style.marginTop = "";
@@ -245,6 +254,11 @@
             pages[cur].classList.remove("cur", "on");
             reset(pages[cur]);
             cur = i;
+            if (!pages[cur].built) {
+              try {
+                build(pages[cur], cur + 1);
+              } catch (e) {}
+            }
             pages[i].classList.add("cur", "on");
             reset(pages[i]);
             void pages[i].offsetWidth;
@@ -425,7 +439,7 @@
           };
         }
         function burst() {
-          if (calm || !cx) return;
+          if (calm || !cx || W < 700) return;
           var x = rnd(W * 0.2, W * 0.8),
             y = rnd(H * 0.15, H * 0.6),
             i,
@@ -516,17 +530,15 @@
 
         function start() {
           size();
-          var n = W < 700 ? 16 : 32,
-            i;
-          for (i = 0; i < n; i++) P.push(make(0));
-          for (i = 0; i < (W < 700 ? 3 : 6); i++) P.push(make(2));
-          pages.forEach(function (p, i) {
-            try {
-              build(p, i + 1);
-            } catch (e) {}
+          var i;
+          pages.forEach(function (p) {
             p.classList.add("wait");
           });
-          if (reduce) setCalm(true);
+          if (W >= 700) {
+            for (i = 0; i < 32; i++) P.push(make(0));
+            for (i = 0; i < 6; i++) P.push(make(2));
+          }
+          if (reduce || W < 700) setCalm(true);
           else loop();
           var q = false;
           w.addEventListener(
@@ -553,6 +565,7 @@
           );
           check();
         }
-        if (d.readyState === "complete") start();
-        else w.addEventListener("load", start, false);
+        if (d.readyState === "loading")
+          d.addEventListener("DOMContentLoaded", start, { once: true });
+        else start();
       })();

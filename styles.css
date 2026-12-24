@@ -8,12 +8,12 @@
         -webkit-text-size-adjust: 100%;
       }
       :root {
-        --header-height: 68px;
+        --header-height: 0px;
       }
       body {
         background: #2a0733;
         background:
-          radial-gradient(ellipse at 50% 0, #6d1670, #2a0733 60%) fixed,
+          radial-gradient(ellipse at 50% 0, #4e1557, #24102d 68%) fixed,
           #2a0733;
         font:
           14px/1.2 "Segoe UI",
@@ -22,46 +22,7 @@
           Roboto,
           Arial,
           sans-serif;
-        padding: calc(var(--header-height) + 14px) 10px 90px;
-      }
-      .topbar {
-        position: fixed;
-        inset: 0 0 auto;
-        z-index: 10;
-        height: var(--header-height);
-        background: rgba(42, 7, 51, 0.96);
-        border-bottom: 1px solid rgba(230, 168, 236, 0.35);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      }
-      .topbar-inner {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 16px;
-        width: min(1120px, 100%);
-        height: 100%;
-        margin: 0 auto;
-        padding: 0 18px;
-      }
-      .download-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 40px;
-        padding: 0 16px;
-        border: 1px solid #ffc4f4;
-        border-radius: 24px;
-        background: #92278f;
-        color: #fff;
-        font-weight: 700;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .download-link:hover,
-      .download-link:focus-visible {
-        background: #ad36a7;
-        outline: 2px solid #ffc4f4;
-        outline-offset: 2px;
+        padding: 14px 10px 82px;
       }
       .brand-link {
         position: absolute;
@@ -98,7 +59,7 @@
         background: #fbe9fd;
         border-radius: 10px;
         overflow: hidden;
-        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       }
       .page > svg {
         display: block;
@@ -132,7 +93,7 @@
       #bar {
         position: fixed;
         left: 0;
-        top: var(--header-height);
+        top: 0;
         height: 4px;
         width: 0;
         z-index: 11;
@@ -166,6 +127,50 @@
         cursor: pointer;
         vertical-align: middle;
         touch-action: manipulation;
+      }
+      .bottom-actions {
+        position: fixed;
+        left: 18px;
+        right: 18px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        z-index: 9;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .bottom-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 18px;
+        border: 1px solid rgba(255, 196, 244, 0.75);
+        border-radius: 24px;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+        pointer-events: auto;
+      }
+      .proposal-action {
+        background: #92278f;
+      }
+      .whatsapp-action {
+        background: #168c65;
+      }
+      .proposal-action:hover,
+      .proposal-action:focus {
+        background: #ad36a7;
+        outline: 2px solid #ffc4f4;
+        outline-offset: 2px;
+      }
+      .whatsapp-action:hover,
+      .whatsapp-action:focus {
+        background: #20a777;
+        outline: 2px solid #aaf3d5;
+        outline-offset: 2px;
       }
       #ui button:hover,
       #ui button:focus {
@@ -431,19 +436,16 @@
       }
       @media (max-width: 520px) {
         :root {
-          --header-height: 62px;
-        }
-        .topbar-inner {
-          gap: 8px;
-          padding: 0 10px;
-        }
-        .download-link {
-          min-height: 36px;
-          padding: 0 10px;
-          font-size: 12px;
+          --header-height: 0px;
         }
         #ui {
           padding: 3px;
+          max-width: calc(100% - 12px);
+        }
+        #auto,
+        #again,
+        #motion {
+          display: none;
         }
         #ui button {
           min-width: 34px;
@@ -453,6 +455,16 @@
         #num {
           min-width: 30px;
           font-size: 13px;
+        }
+        .bottom-actions {
+          left: 8px;
+          right: 8px;
+          bottom: calc(64px + env(safe-area-inset-bottom));
+        }
+        .bottom-action {
+          height: 38px;
+          padding: 0 12px;
+          font-size: 12px;
         }
       }
       @media (max-width: 340px) {
@@ -471,6 +483,7 @@
         #bar,
         #fx,
         #box,
+        .bottom-actions,
         .topbar,
         .sheen {
           display: none !important;
