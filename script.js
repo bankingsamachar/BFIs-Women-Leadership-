@@ -322,7 +322,8 @@
         function setCalm(c) {
           calm = c;
           root.classList.toggle("calm", c);
-          $("motion").textContent = c ? "Effects off" : "Effects on";
+          $("motion").textContent = c ? "Animation off" : "Animation on";
+          $("motion").setAttribute("aria-pressed", c ? "true" : "false");
           if (!c) loop();
         }
 
